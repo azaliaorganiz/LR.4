@@ -1,0 +1,59 @@
+def __init__(self, value):
+        self.value = value
+        self.childr = []
+
+    def add_child(self, child_node):
+        self.childr.append(child_node)
+
+
+def dfs(graff, visited=None):
+    if visited is None:
+        visited = []
+    if graff.value not in visited:
+        visited.append(graff.value)
+        for child in graff.childr:
+            dfs(child, visited)
+    return visited
+
+
+def bfs(graff):
+    visited = []
+    queue = [graff]
+
+    while queue:
+        node = queue.pop(0)
+        if node.value not in visited:
+            visited.append(node.value)
+            for child in node.childr:
+                queue.append(child)
+    return visited
+
+start = graff("A")
+b = graff("B")
+c = graff("C")
+d = graff("D")
+e = graff("E")
+f = graff("F")
+g = graff("G")
+h = graff("H")
+i = graff("I")
+j = graff("J")
+
+start.add_child(b)
+start.add_child(c)
+start.add_child(d)
+b.add_child(e)
+b.add_child(f)
+b.add_child(g)
+c.add_child(g)
+c.add_child(h)
+d.add_child(h)
+d.add_child(i)
+d.add_child(j)
+h.add_child(i)
+
+a = dfs(start)
+bu = bfs(start)
+
+print(a)
+print(bu)
